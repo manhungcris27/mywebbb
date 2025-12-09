@@ -1,0 +1,617 @@
+*,
+* :before,
+* :after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: "Roboto", sans-serif;
+    background-color: #F5F5DC;
+   
+  }
+ 
+
+  img {   
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 10px;
+    
+  }
+
+  button{
+    text-align: center;
+    color: white;
+    background-color: var(--gray);
+    padding: .8rem 2.5rem;
+    border: none;
+    border-radius: 100px;
+    cursor:pointer;
+    transform: var(--smooth);
+  }
+  button:hover{
+    background-color: var(--green);
+    transform: var(--smooth);
+  }
+
+  :root
+  {
+    --green : #54B192;
+    --green-l: #A4CEC0;
+    --gray:#3F3D56;
+    --smooth: all 0.3s ease-in;
+  }
+  /* overlay  */
+ #overlay{
+  position: fixed;
+  top :0;
+  left: 0;
+  width: 100vh;
+  height: 100vh;
+  background: rgba(0,0,0,0.4);
+  z-index: 4;
+  display: none;
+ } 
+ #overlay.show{
+    display: initial;
+ }
+  /* header  */
+  header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  z-index: 10;; /* để hiện trên các phần khác */
+  background: var(--green-l); /* thêm nền để navbar không bị trong suốt */
+}
+header .container {
+  height: 80px;                   /* chiều cao navbar (tùy bạn) */
+  display: flex;
+  align-items: center;            /* Căn giữa theo chiều dọc */
+}
+
+  .navbar{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px ;
+  }
+  /* logo  */
+  .navbar__logo img{
+    width: 57px;
+    height: 57px;
+    object-fit: cover;
+    border-radius: 50%;
+    
+  }
+  .navbar__title{
+   
+    margin-left: -180px;
+  }
+  /* menu  */
+  .navbar__links {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 40%;
+    height: 100%;
+    background-color: var(--gray);
+    z-index: 5;
+    transition: var(--smooth);
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  .navbar__links.navbar__open{
+    transform: translateX(0);
+    opacity: 1;
+    transition: var(--smooth);
+  }
+  .navbar__link{
+    list-style: none;
+    margin: 50px;
+  }
+  .navbar__link a{
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    font-weight: 500;
+    transition: var(--smooth);
+  }
+  .navbar__link a:hover{
+    color: var(--green);
+    transition: var(--smooth);
+  }
+  .navbar__btn{
+    font-size: 1rem;
+    background-color: var(--green);
+    margin-left: 32px;
+  }
+
+
+
+  /* menu btn */
+  .navbar__icons{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80px;
+    height: 80px;
+    cursor: pointer;
+    transition: var(--smooth);
+    z-index: 6;
+
+  }
+
+  .navbar__icon{
+    width: 45px;
+    height: 6px;
+    background-color: var(--gray);
+    transition: var(--smooth);
+    position: relative;
+  }
+  .navbar__icon:before,
+  .navbar__icon:after{
+    content: '';
+    position: absolute;
+    width: 45px;
+    height: 6px;
+    background-color: var(--gray);
+    transition: var(--smooth);
+  }
+  .navbar__icon:before{
+    top: -14px;
+  }
+  .navbar__icon:after{
+    top: 14px;
+  }
+
+  /* button animation  */
+ .open .navbar__icon{
+    transform: translateX(-50px);
+    background: transparent;
+  }
+  .open .navbar__icon:before{
+    top: 0;
+    transform: rotate(45deg) translate(35px, -35px);
+  }
+  .open .navbar__icon:after{
+     top: 0;
+    transform: rotate(-45deg) translate(35px, 35px);
+  }
+  @media (min-width: 62em){
+    .navbar__links{
+      position: initial;  
+      transform: translateX(0);
+      opacity: 1;
+      background-color: transparent;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    .navbar__title{
+   
+    margin-left: -450px;
+  }
+    .navbar__link a {
+      color: var(--gray);
+    }
+    .navbar__icons {
+      display: none;
+    }
+    .navbar__btn{
+      background-color: var(--gray);
+    }
+  
+  }
+  /* Banner */
+  #banner{
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    
+    /* background: url("../images/banner-img.png") no-repeat center/cover;
+  background-attachment: fixed; giữ ảnh cố định khi cuộn */
+
+  }
+  .banner__avatars {
+  display: grid;
+  grid-template-columns: repeat(2, auto); /* 2 cột */
+  grid-template-rows: auto auto; /* 2 hàng */
+  gap: 15px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 420px;
+}
+
+.avatar {
+  border-radius: 100%;
+  object-fit: cover;
+}
+
+/* Ảnh lớn ở hàng 1 — nằm giữa bằng cách chiếm 2 cột */
+.big {
+  width: 400px;
+  height: 400px;
+  grid-column: 1 / 3;   /* chiếm cả 2 cột  */
+  grid-row: 1;          /* hàng đầu tiên */
+  justify-self: center; /* căn giữa */
+}
+
+/* Ảnh nhỏ ở hàng 2 */
+.small {
+  width: 200px;
+  height: 200px;
+  grid-row: 2; /* ép xuống hàng 2 */
+  justify-self: center;
+}
+
+
+  .banner__heading{
+   max-width: 300px;
+   margin: 0  auto;
+   text-align: center;
+   color: var(--gray);
+  }
+  .banner__heading h1{
+    font-size: 2.5rem;
+    margin-top: 1em;
+    margin-bottom: .8em;
+  }
+  .banner__heading p{
+    font-weight: 300;
+    line-height: 1.5em;
+    margin-bottom: 1.5em;
+  }
+  .bnavbar__btn{
+    font-size: 1rem;
+  }
+  .banner__socials{
+    margin-top: 3em;
+    display: flex;
+    justify-content: space-evenly;
+    font-size: 1.5rem;
+  }
+  .banner__socials a{
+    color: var(--gray);
+    transition: var(--smooth);
+    margin-top: -1em;
+  }
+  .banner__socials a:hover{
+    color: var(--green-l);
+    transition: var(--smooth);
+  }
+  @media (min-width: 62em){
+    #banner .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+     .banner__avatars {
+      order: 2;
+    display: flex;
+    justify-content: center; /* hoặc flex-end nếu muốn bên phải */
+    align-items: center;
+    gap: 25px; /* khoảng cách giữa ảnh */
+    margin-top: 10px;
+  } .banner__avatars {
+    display: flex;
+    justify-content: center; /* hoặc flex-end nếu muốn bên phải */
+    align-items: center;
+    gap: 25px; /* khoảng cách giữa ảnh */
+  }
+    .banner__avatars .avatar small {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%; /* nếu bạn muốn tròn */
+  }
+
+  /* ảnh lớn */
+  .banner__avatars .avatar big {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+    .banner__heading{
+      text-align: initial;
+      margin: 0;
+      padding-top: 0;
+      order: 1;
+    }
+    
+    .banner__socials{
+      
+      margin-left: -50px;
+    }
+    .banner__socials a{
+      margin-left: 1px;
+    } 
+   
+  }
+  /* things ido  */
+  #things{
+    position: relative;
+    overflow-x: hidden;
+    margin-top: 15em;
+    text-align: center;
+  }
+#things h2 {
+    text-align: center;
+    color: var(--gray);
+    margin-top: 12em;
+    margin-bottom: 3em;
+    
+    
+                   /* màu chữ nổi bật */
+  background-color: var(--green-l); 
+         /* để viền ôm sát chữ */
+  padding: 0.5em 1.5em;         /* làm khung đẹp hơn */
+  border: 3px solid var(--green-d); /* viền màu xanh đậm hơn */
+  border-radius: 10px;          /* bo góc mềm */
+   display: inline-block;       /* cách trên dưới */
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+  }
+ 
+  .things__items{
+    margin: 3em;
+  }
+  .things__item img {
+    padding-bottom: 4em;
+  }
+  .things__item__heading {
+    text-align: center;
+    color: var(--gray);
+    
+  }
+  .things__item__heading p {
+    font-weight: 300;
+    line-height: 2em;
+    min-width: 300px;
+    margin: 0 auto;
+    padding-top: 1em;
+  }
+@media(min-width: 62em){
+#things{
+    margin-top: -6em;
+  }
+  #things h2{
+    margin-top: 4em;
+    
+  }
+  
+  .things__item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin : 0 ;
+  }
+  .things__item img {
+    width: 45%;
+    padding-bottom: 0;
+  }
+  .things__item__heading {
+    width: 45%;
+    text-align: initial;
+  }
+  .things__item__heading p {
+    max-width: width 500px; ; 
+    margin: 0 ;
+  }
+  .things__item:nth-child(odd) img {
+    order:2;
+    width: 45%;
+    padding-bottom: 0 ;
+  }
+  .things__item--heading:nth-child {
+    order: 1;
+    width: 45%;
+    text-align: initial;
+  }
+}
+/* works */
+#works{
+  padding-top:10em ;
+  position: relative;
+  overflow-x: visible;
+  text-align: center;
+  overflow: visible;
+}
+#works h2 {
+  text-align: center;
+    color: var(--gray);
+    margin-top: -12em;
+    margin-bottom: 3em;
+    
+    
+                   /* màu chữ nổi bật */
+  background-color: var(--green-l); 
+         /* để viền ôm sát chữ */
+  padding: 0.5em 1.5em;         /* làm khung đẹp hơn */
+  border: 3px solid var(--green-d); /* viền màu xanh đậm hơn */
+  border-radius: 10px;          /* bo góc mềm */
+   display: inline-block;       /* cách trên dưới */
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* SKILLS SECTION */
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: 3em;
+  text-align: center;
+}
+
+.skills__icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2em;
+}
+
+.skill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.skill i {
+  font-size: 3.5rem;
+  color: var(--green);
+}
+
+.skill p {
+  margin-top: 0.5em;
+  color: var(--gray);
+  font-weight: 500;
+}
+
+.skills__text {
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--gray);
+  line-height: 1.6;
+}
+/* PROJECTS (mobile mặc định) */
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  margin-top: 3em;
+  text-align: center;
+  overflow: visible; /* ĐỂ KHÔNG BỊ CHE */
+}
+
+.project__img {
+  width: 100%;
+  
+  margin: 0 auto;
+  border-radius: 12px;
+  transition: 0.4s ease;
+  border: 4px solid transparent;
+}
+
+/* HIỆU ỨNG HOVER */
+.project__img:hover {
+  transform: scale(1.12);              /* Phóng to */
+  border-color: var(--green);          /* Viền sáng */
+  box-shadow: 0 0 25px var(--green-l); /* Glow xanh */
+}
+
+
+@media(min-width: 62em){
+  .works h2{
+    margin-top: -4em;
+    margin-bottom: 1em;
+  }
+  .project {
+    flex-direction: row;           /* Ảnh trái / text phải */
+    justify-content: space-between;
+    text-align: left;
+    align-items: flex-start;       /* Để ảnh cao hơn text */
+    overflow: visible;
+  }
+
+  .project__img {
+    display: block;
+    width: 150%;                   /* ảnh to hơn */
+    margin-top: -100px;
+    transform-origin: top left;    /* phóng to theo hướng trái-trên */
+  }
+
+  .project__text {
+    width: 45%;
+    padding-left: 2em;             /* đẩy text ra khỏi ảnh */
+  }
+  
+}
+
+/* Footer  */
+#footer{
+  overflow:  hidden;
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+}
+.footer__img{
+  position: absolute;
+  top :0;
+ margin-top: 150px;
+  right: 0;
+
+  z-index: -1;
+}
+.footer__heading{
+  max-width: 400px;
+
+  margin: 400px auto  0;
+  text-align: center;
+  color: var(--gray);
+  
+}
+.footer__contact {
+  margin-top: 2em;
+  display: flex;
+  flex-direction: column; /* đổi sang dạng cột */
+  gap: 1em; /* tạo khoảng cách giữa 2 dòng */
+  align-items: center; /* canh giữa */
+  text-align: center;
+}
+
+.footer__contact a{
+  color: var(--gray);
+  font-size: 1.5rem;
+  transition: var(--smooth);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none; 
+  
+}
+@media(min-width: 62em){
+  .footer__heading h1{
+    margin-left: 80px;
+  }
+ .footer__img{
+    margin-top: 120px;
+    top:10;
+    right :0;
+    transform: translateX(10%);
+    width: 70%;
+    
+  }
+  .footer__heading{
+    text-align: initial;
+    margin: 0;
+    justify-content: space-between;
+  }
+  .footer__contact{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .banner__socials a{
+    margin-left: 50px;
+    font-size: 2em;
+  }
+ 
+}
+
+  
